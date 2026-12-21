@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Alt-Ac CV Translator</title>
+<meta name="description" content="Paste one line of your academic CV. Get the line a hiring manager reads. Free, from the Alt-Ac Pivot.">
+<meta property="og:title" content="The Alt-Ac CV Translator">
+<meta property="og:description" content="Your skills transfer. Your CV does not. Paste one CV line and get the industry version.">
+<style>
+  :root {
+    --ink: #1c1c1c;
+    --teal: #0f5e5c;
+    --teal-soft: #e3efee;
+    --paper: #fbf8f2;
+    --paper-alt: #f3eee4;
+    --cream: #f7f1e3;
+    --muted: #5d5a54;
+    --flag: #8a2c2c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 22px 80px; }
+  .eyebrow {
+    font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--teal); margin: 0 0 10px;
+  }
+  h1 { font-size: 40px; line-height: 1.15; margin: 0 0 14px; font-weight: normal; }
+  h2 { font-size: 24px; font-weight: normal; margin: 44px 0 10px; padding-top: 18px; border-top: 2px solid var(--teal); }
+  h3 { font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin: 26px 0 8px; font-weight: normal; }
+  p { margin: 0 0 14px; }
+  .lede { font-size: 21px; }
+  blockquote {
+    margin: 22px 0; padding: 14px 18px; background: var(--cream);
+    border-left: 4px solid var(--teal); font-style: italic;
+  }
+  label { display: block; font-size: 15px; color: var(--muted); margin-bottom: 6px; }
+  textarea, input[type=text] {
+    width: 100%; font: inherit; color: var(--ink); background: #fff;
+    border: 1px solid #cfc8ba; border-radius: 4px; padding: 12px 14px;
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  textarea:focus, input:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+  button, .button {
+    display: inline-block; font: inherit; font-size: 16px; cursor: pointer;
+    background: var(--teal); color: #fff; border: 0; border-radius: 4px;
+    padding: 11px 20px; text-decoration: none; margin: 12px 10px 0 0;
+  }
+  button.secondary { background: transparent; color: var(--teal); border: 1px solid var(--teal); }
+  .examples { font-size: 15px; color: var(--muted); margin-top: 10px; }
+  .examples a { color: var(--teal); cursor: pointer; text-decoration: underline; margin-right: 12px; }
+  #result { display: none; margin-top: 30px; }
+  .card { background: #fff; border: 1px solid #e2dccf; border-radius: 6px; padding: 20px 22px; margin-bottom: 18px; }
+  .card .function { font-size: 22px; margin: 0 0 12px; }
+  .template { line-height: 2.1; }
+  .template input {
+    display: inline-block; width: auto; min-width: 70px; max-width: 220px;
+    padding: 2px 8px; font-size: 17px; border-color: var(--teal); background: var(--teal-soft);
+  }
+  .preview { background: var(--paper-alt); padding: 14px 16px; border-radius: 4px; margin-top: 14px; }
+  .warn { color: var(--flag); font-size: 15px; margin-top: 8px; }
+  .alts { font-size: 15px; color: var(--muted); }
+  .alts a { color: var(--teal); cursor: pointer; text-decoration: underline; }
+  ul.checks { list-style: none; padding: 0; margin: 0; }
+  ul.checks li { padding: 10px 14px; border-bottom: 1px solid #ece6da; }
+  ul.checks li:nth-child(odd) { background: var(--paper-alt); }
+  ul.checks li.ok::before { content: "Pass. "; color: var(--teal); }
+  ul.checks li.bad::before { content: "Fix. "; color: var(--flag); }
+  .offer { background: var(--cream); border-left: 4px solid var(--teal); padding: 18px 22px; margin-top: 18px; }
+  .offer p:last-child { margin-bottom: 0; }
+  .small { font-size: 14px; color: var(--muted); }
+  iframe.substack { width: 100%; height: 320px; border: 1px solid #e2dccf; background: #fff; border-radius: 6px; margin-top: 8px; }
+  footer { margin-top: 56px; font-size: 14px; color: var(--muted); }
+  footer a, main a { color: var(--teal); }
+  @media (max-width: 520px) { h1 { font-size: 32px; } body { font-size: 17px; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">The Alt-Ac Pivot</p>
+  <h1>The Alt-Ac CV Translator</h1>
+  <p class="lede">Your skills transfer. Your CV does not.</p>
+  <p>Paste one line from your academic CV. You get what that work is called outside the academy, a resume line to fill in with your own numbers, and a check for the words a recruiter skips.</p>
+
+  <label for="cvline">One line from your CV</label>
+  <textarea id="cvline" placeholder="Taught a 3-3 load of introductory and upper-level courses in sociology."></textarea>
+  <button id="go">Translate it</button>
+  <div class="examples">Or try one:
+    <a data-ex="Taught a 4-4 load of introductory composition and upper-level literature seminars.">Teaching load</a>
+    <a data-ex="Dissertation: Interrogating discourses of belonging among West Indian migrants in Panama, 1904 to 1950.">Dissertation</a>
+    <a data-ex="Member, Graduate Curriculum Committee, 2019 to 2022.">Committee</a>
+    <a data-ex="Organized a panel for the annual meeting of the American Studies Association.">Conference panel</a>
+  </div>
+
+  <section id="result">
+    <h3>Outside the academy, this is</h3>
+    <div class="card">
+      <p class="function" id="fn"></p>
+      <div class="template" id="tpl"></div>
+      <div class="preview" id="preview"></div>
+      <div class="warn" id="bracketwarn"></div>
+      <button id="copy">Copy the line</button>
+      <p class="alts" id="alts"></p>
+    </div>
+
+    <h3>Checks on your original line</h3>
+    <ul class="checks" id="checks"></ul>
+
+    <blockquote>The test for any line: one detail only you have. A course title, an archive, a city, a dollar figure, a year. If the line has none, it is anyone’s line.</blockquote>
+  </section>
+
+  <h2>The workshop: Saturday, January 9</h2>
+  <p>1 to 3 pm Eastern. 10 am to noon Pacific. Live on Zoom, not recorded.</p>
+  <p>Two hours on your own CV and your own LinkedIn. You leave with three lines translated, each with a number in it, a LinkedIn headline, one target role with a salary floor, and one message sent before we hang up.</p>
+  <div class="offer">
+    <p><strong>$67, with the Alt-Ac Pivot Kit.</strong> The Kit has all twenty translations this tool runs on, the twelve-step CV demolition, and three role maps with salary bands.</p>
+    <p><a class="button" id="workshop-link" href="#">Reserve a seat · $67</a></p>
+  </div>
+  <p style="margin-top:18px">Rather work one to one? Sixty minutes on video, with a written recap within 24 hours. $150 through January 31.</p>
+  <p><a class="button" id="session-link" href="#">Book one session · $150</a></p>
+
+  <h2>Get the next tool first</h2>
+  <p>Notes on Diaspora, my newsletter on Substack. Workshop dates and new Alt-Ac material go there before anywhere else.</p>
+  <iframe class="substack" id="substack-embed" title="Subscribe to Notes on Diaspora" frameborder="0" scrolling="no"></iframe>
+
+  <h2>Who built this</h2>
+  <p>Asia Leeds, Ph.D., UC Berkeley. Nine years on university faculty, then an entry-level job in B2B tech that paid more than the job I left. I run Leeds Consulting from Dakar. The twenty translations come from the Alt-Ac Pivot Kit, which I wrote from my own CV first.</p>
+
+  <footer>
+    <p>This page runs in your browser. Nothing you paste is saved or sent anywhere.</p>
+    <p>Leeds Consulting · Dakar, Senegal · <a href="https://www.linkedin.com/in/asialeeds/">LinkedIn</a></p>
+  </footer>
+</main>
+
+<script>
+/* Links. Change these three lines when a link changes. */
+var WORKSHOP_URL = "https://www.paypal.com/ncp/payment/HZTA2MJL4ZQZ2";
+var SESSION_URL = "https://www.paypal.com/ncp/payment/FMXG464N6T3DC";
+var SUBSTACK = "https://notesondiaspora.substack.com";
+
+document.getElementById("workshop-link").href = WORKSHOP_URL;
+document.getElementById("session-link").href = SESSION_URL;
+document.getElementById("substack-embed").src = SUBSTACK + "/embed";
+
+/* The twenty translations, from the Alt-Ac Pivot Kit, section 1.2. */
+var T = [
+  { name: "Teaching a course load", fn: "Recurring program delivery to a defined audience",
+    re: /\b(\d-\d( load)?|teaching load|course load|taught|teach(es|ing)?|instructor|lecturer|sections? of|adjunct)\b/gi,
+    line: "Designed and delivered [N] courses annually to [N] learners, revising each cycle against assessment data." },
+  { name: "Syllabus design", fn: "Curriculum architecture and learning design",
+    re: /\b(syllab(us|i)|curricul(um|a|ar)|course design|designed (a |the )?(new )?course|developed (a |the )?(new )?course|new course|learning objectives)\b/gi,
+    line: "Built [N] semester-long curricula from scratch: learning objectives, sequencing, assessment design, and materials." },
+  { name: "The dissertation", fn: "Multi-year independent research project",
+    re: /\b(dissertation|thesis|doctoral (research|project)|monograph|book manuscript|book project)\b/gi,
+    line: "Led a [N]-year independent research project from question design to a [N]-page final report, managing scope, sources, and stakeholder review." },
+  { name: "Peer review", fn: "Technical quality evaluation against a rubric",
+    re: /\b(peer[- ]?review(er|ed|s)?|reviewer for|referee(d)?|manuscript review(er)?|ad hoc reviewer)\b/gi,
+    line: "Evaluated specialist manuscripts against publication standards and wrote structured assessments used in editorial decisions." },
+  { name: "Organizing a conference panel", fn: "Event programming and speaker management",
+    re: /\b(panel|conference|symposi(um|a)|colloqui(um|a)|speaker series|organi[sz](ed|er|ing)|convened|study day)\b/gi,
+    line: "Programmed and produced multi-speaker sessions for audiences of [N], from call for proposals through logistics and run of show." },
+  { name: "Grant writing", fn: "Proposal development and funder relations",
+    re: /\b(grants?|fellowships?|funding|funded|awarded|award|NEH|NSF|Mellon|Fulbright|Ford Foundation|SSRC|ACLS|stipend|proposal)\b/gi,
+    line: "Wrote and won $[N] in competitive funding; managed reporting and compliance against award terms." },
+  { name: "Committee service", w: 1.5, fn: "Cross-functional working group",
+    re: /\b(committee|task force|faculty senate|working group|search committee|council|steering)\b/gi,
+    line: "Served on [N] cross-departmental working groups shaping policy on [X]; drafted recommendations adopted by leadership." },
+  { name: "Student advising", fn: "Stakeholder coaching and case management",
+    re: /\b(advis(ed|or|er|ing|ee|ees)|office hours|caseload|advising)\b/gi,
+    line: "Advised a caseload of [N] individuals on long-term planning across a multi-year cycle with competing priorities." },
+  { name: "Archival research", fn: "Primary-source investigation and original data collection",
+    re: /\b(archiv(e|es|al)|primary sources?|special collections|oral histor(y|ies)|fieldwork|field work|ethnograph(y|ic)|national library)\b/gi,
+    line: "Built an original dataset of [N] items from dispersed sources, including access negotiation with [N] institutions." },
+  { name: "Journal or volume editing", fn: "Editorial operations",
+    re: /\b(editor|edited|editing|editorial|special issue|edited volume|managing editor|book review editor)\b/gi,
+    line: "Managed a publication pipeline end to end: submissions, reviewer assignment, revision cycles, and release schedule." },
+  { name: "IRB and research protocol", fn: "Research ethics and compliance",
+    re: /\b(IRB|human subjects|protocols?|ethics (board|review|approval)|informed consent)\b/gi,
+    line: "Designed and secured approval for human-subjects protocols covering consent, data handling, and risk mitigation." },
+  { name: "Qualitative coding", fn: "Qualitative data analysis",
+    re: /\b(interviews?|interviewed|coded|NVivo|Atlas\.?ti|Dedoose|thematic analysis|qualitative|focus groups?)\b/gi,
+    line: "Coded and analyzed [N] interviews using a developed taxonomy; findings informed [X]." },
+  { name: "Invited talks", fn: "External speaking and subject-matter representation",
+    re: /\b(invited|keynote|talks?|guest lecture|presented|presentations?|paper presented)\b/gi,
+    line: "Delivered [N] invited presentations to specialist and general audiences across [N] institutions." },
+  { name: "Public writing and op-eds", fn: "Content and communications",
+    re: /\b(op-?eds?|public writing|blog|newsletter|substack|magazine|newspaper|podcast|public humanities|essays?)\b/gi,
+    line: "Wrote for general audiences in [outlets], translating technical findings into accessible narrative." },
+  { name: "Supervising TAs or RAs", fn: "Team management",
+    re: /\b(TAs?|RAs?|[Tt]eaching assistants?|[Rr]esearch assistants?|[Ss]upervis(ed|ing|or)|[Gg]raders?|[Ll]ab manager)\b/g,
+    line: "Supervised and trained a team of [N], setting standards, reviewing output, and handling escalations." },
+  { name: "Reading knowledge of languages", fn: "Language capability",
+    re: /\b(reading knowledge|proficien(t|cy)|fluent|fluency|languages?|bilingual|translat(ed|ion|or))\b/gi,
+    line: "Working proficiency in [X] and [Y], including primary-source and technical reading." },
+  { name: "Comprehensive exams", fn: "Rapid domain mastery",
+    re: /\b(comprehensive exam(s|ination)?|comps|qualifying exam(s|ination)?|quals|reading lists?|candidacy)\b/gi,
+    line: "Achieved expert command of [N] fields covering [N] works within [N] months, assessed by examination." },
+  { name: "Database or digital humanities work", fn: "Data management and tooling",
+    re: /\b([Dd]atabases?|[Dd]igital humanities|DH|[Dd]atasets?|Omeka|GIS|[Mm]apping project|[Dd]igital (archive|project|edition)|[Ss]preadsheets?)\b/g,
+    line: "Built and maintained a structured database of [N] records, owning schema, entry standards, and access." },
+  { name: "Undergraduate research mentorship", fn: "Talent development",
+    re: /\b(mentor(ed|ing|s)?|mentees?|honors thes(is|es)|undergraduate research|summer research|McNair|research scholars program)\b/gi,
+    line: "Mentored [N] junior researchers from project design through published or presented output." },
+  { name: "DGS, chair, or budget service", fn: "Program management and budget ownership",
+    re: /\b(DGS|director of (graduate|undergraduate) studies|chair(ed)?|program director|co-?director|directed|budget|coordinator|associate dean)\b/gi,
+    line: "Managed a program serving [N] people, including a $[N] annual budget, scheduling, and reporting to leadership." }
+];
+
+/* Words the Kit says to cut. */
+var OUT_VERBS = ["explored","interrogated","interrogates","interrogating","examined","examines","examining","theorized","theorizes","theorizing","problematized","problematizes","problematizing","investigated","investigates","engaged","engages","situates","situated"];
+var JARGON = ["discourse","hegemony","hegemonic","liminal","praxis","epistemic","epistemology","ontology","ontological","subaltern","alterity","positionality","genealogy","imaginaries","the literature","scholarship","heuristic","dialectic","materiality","valences"];
+var SIGNALS = [
+  [/research interests?/i, "\"Research interests\" is a CV section. A resume has no place for it. Name a project you finished."],
+  [/teaching interests?/i, "\"Teaching interests\" comes off the resume. Name the courses you built and who took them."],
+  [/under review|in progress|forthcoming|in preparation/i, "Work under review or in progress signals academic legitimacy and nothing else outside. Cut it."],
+  [/\bmember(ship)?\b/i, "Memberships come off. Keep a role only if you ran something."],
+  [/\b(professor|lecturer|postdoc(toral)?|fellow)\b,/i, "Job titles do not translate, and they do not need to. Write the work under the title."]
+];
+
+function esc(s) {
+  return s.replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+
+function rank(text) {
+  return T.map(function (t, i) {
+    var m = text.match(t.re);
+    return { i: i, score: m ? m.length * (t.w || 1) : 0 };
+  }).filter(function (r) { return r.score > 0; })
+    .sort(function (a, b) { return b.score - a.score || a.i - b.i; });
+}
+
+var current = null;
+
+function showTemplate(i, others) {
+  current = T[i];
+  document.getElementById("fn").textContent = current.fn + ".";
+  var tpl = document.getElementById("tpl");
+  tpl.innerHTML = "";
+  var parts = current.line.split(/(\[[^\]]+\])/);
+  parts.forEach(function (p) {
+    var m = p.match(/^\[([^\]]+)\]$/);
+    if (m) {
+      var inp = document.createElement("input");
+      inp.type = "text";
+      inp.placeholder = m[1] === "N" ? "number" : m[1] === "X" || m[1] === "Y" ? "name it" : m[1];
+      inp.setAttribute("aria-label", "Fill in: " + inp.placeholder);
+      inp.addEventListener("input", updatePreview);
+      tpl.appendChild(inp);
+    } else {
+      tpl.appendChild(document.createTextNode(p));
+    }
+  });
+  var alts = document.getElementById("alts");
+  alts.innerHTML = "";
+  if (others && others.length) {
+    alts.appendChild(document.createTextNode("Could also be: "));
+    others.forEach(function (o, k) {
+      var a = document.createElement("a");
+      a.textContent = T[o].name.toLowerCase();
+      a.addEventListener("click", function () {
+        var rest = [i].concat(others.filter(function (x) { return x !== o; }));
+        showTemplate(o, rest.slice(0, 3));
+      });
+      alts.appendChild(a);
+      if (k < others.length - 1) alts.appendChild(document.createTextNode(" · "));
+    });
+  }
+  updatePreview();
+}
+
+function updatePreview() {
+  var tpl = document.getElementById("tpl");
+  var out = "", empty = 0;
+  tpl.childNodes.forEach(function (n) {
+    if (n.nodeType === 3) { out += n.textContent; }
+    else {
+      var v = n.value.trim();
+      if (v) { out += v; } else { out += "[" + n.placeholder + "]"; empty++; }
+      n.style.width = Math.max(70, (v.length || n.placeholder.length) * 10 + 24) + "px";
+    }
+  });
+  document.getElementById("preview").textContent = out;
+  document.getElementById("bracketwarn").textContent = empty
+    ? "Fill every box with a number you can trace to a record. Do not send a line with a bracket in it."
+    : "";
+}
+
+function checks(text) {
+  var list = [];
+  var lower = text.toLowerCase();
+  var words = lower.match(/[a-z'-]+/g) || [];
+  var verbs = OUT_VERBS.filter(function (v) { return words.indexOf(v) > -1; });
+  if (verbs.length) {
+    list.push(["bad", "Academic verbs: " + verbs.join(", ") + ". Try built, led, managed, delivered, won, launched, grew."]);
+  } else {
+    list.push(["ok", "No academic verbs from the cut list."]);
+  }
+  var jar = JARGON.filter(function (j) { return lower.indexOf(j) > -1; });
+  if (jar.length) {
+    list.push(["bad", "Jargon: " + jar.join(", ") + ". If a sharp 22-year-old outside your field cannot parse the line in one read, rewrite it."]);
+  } else {
+    list.push(["ok", "No field jargon from the cut list."]);
+  }
+  if (/\d/.test(text.replace(/\b(19|20)\d\d\b/g, "").replace(/\b\d-\d\b/g, ""))) {
+    list.push(["ok", "There is a number in it. Make sure you can trace it."]);
+  } else {
+    list.push(["bad", "No number. Enrollment, budget, headcount, hours, items, dollars, timeline. Every course has an enrollment."]);
+  }
+  SIGNALS.forEach(function (s) { if (s[0].test(text)) list.push(["bad", s[1]]); });
+  var ul = document.getElementById("checks");
+  ul.innerHTML = "";
+  list.forEach(function (c) {
+    var li = document.createElement("li");
+    li.className = c[0];
+    li.textContent = c[1];
+    ul.appendChild(li);
+  });
+}
+
+function run() {
+  var text = document.getElementById("cvline").value.trim();
+  if (!text) return;
+  var r = rank(text);
+  if (r.length) {
+    showTemplate(r[0].i, r.slice(1, 4).map(function (x) { return x.i; }));
+  } else {
+    current = null;
+    document.getElementById("fn").textContent = "No match in the twenty translations yet.";
+    document.getElementById("tpl").textContent = "Write down the labor under the title: what you built, who it was for, how many, how long. Then pick the closest of the twenty below.";
+    document.getElementById("preview").textContent = "";
+    document.getElementById("bracketwarn").textContent = "";
+    var alts = document.getElementById("alts");
+    alts.innerHTML = "";
+    T.forEach(function (t, k) {
+      var a = document.createElement("a");
+      a.textContent = t.name.toLowerCase();
+      a.addEventListener("click", function () { showTemplate(k, []); });
+      alts.appendChild(a);
+      if (k < T.length - 1) alts.appendChild(document.createTextNode(" · "));
+    });
+  }
+  checks(text);
+  document.getElementById("result").style.display = "block";
+  document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.getElementById("go").addEventListener("click", run);
+document.querySelectorAll(".examples a").forEach(function (a) {
+  a.addEventListener("click", function () {
+    document.getElementById("cvline").value = a.getAttribute("data-ex");
+    run();
+  });
+});
+document.getElementById("copy").addEventListener("click", function () {
+  var text = document.getElementById("preview").textContent;
+  if (!text) return;
+  var btn = this;
+  navigator.clipboard.writeText(text).then(function () {
+    btn.textContent = "Copied";
+    setTimeout(function () { btn.textContent = "Copy the line"; }, 1500);
+  });
+});
+</script>
+</body>
+</html>
