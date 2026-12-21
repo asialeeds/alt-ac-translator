@@ -8,4 +8,4 @@ One file, `index.html`. No build step. Hosted on GitHub Pages.
 
 To change a link, edit the three lines under `/* Links */` near the bottom of `index.html`.
 
-Leeds Consulting · Dakar, Senegal
+Leeds Consulting

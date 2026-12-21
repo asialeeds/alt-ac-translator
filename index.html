@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Alt-Ac CV Translator</title>
-<meta name="description" content="Paste one line of your academic CV. Get the line a hiring manager reads. Free, from the Alt-Ac Pivot.">
+<meta name="description" content="Paste one line of your academic CV. Get the resume version.">
 <meta property="og:title" content="The Alt-Ac CV Translator">
-<meta property="og:description" content="Your skills transfer. Your CV does not. Paste one CV line and get the industry version.">
+<meta property="og:description" content="Your skills transfer. Your CV does not. Paste one CV line, get the resume version.">
 <style>
   :root {
     --ink: #1c1c1c;
@@ -76,7 +76,6 @@
   .offer { background: var(--cream); border-left: 4px solid var(--teal); padding: 18px 22px; margin-top: 18px; }
   .offer p:last-child { margin-bottom: 0; }
   .small { font-size: 14px; color: var(--muted); }
-  iframe.substack { width: 100%; height: 320px; border: 1px solid #e2dccf; background: #fff; border-radius: 6px; margin-top: 8px; }
   footer { margin-top: 56px; font-size: 14px; color: var(--muted); }
   footer a, main a { color: var(--teal); }
   @media (max-width: 520px) { h1 { font-size: 32px; } body { font-size: 17px; } }
@@ -87,12 +86,12 @@
   <p class="eyebrow">The Alt-Ac Pivot</p>
   <h1>The Alt-Ac CV Translator</h1>
   <p class="lede">Your skills transfer. Your CV does not.</p>
-  <p>Paste one line from your academic CV. You get what that work is called outside the academy, a resume line to fill in with your own numbers, and a check for the words a recruiter skips.</p>
+  <p>Paste one line of your academic CV. Get the resume version, with a blank for each of your numbers.</p>
 
   <label for="cvline">One line from your CV</label>
   <textarea id="cvline" placeholder="Taught a 3-3 load of introductory and upper-level courses in sociology."></textarea>
-  <button id="go">Translate it</button>
-  <div class="examples">Or try one:
+  <button id="go">Translate</button>
+  <div class="examples">Examples:
     <a data-ex="Taught a 4-4 load of introductory composition and upper-level literature seminars.">Teaching load</a>
     <a data-ex="Dissertation: Interrogating discourses of belonging among West Indian migrants in Panama, 1904 to 1950.">Dissertation</a>
     <a data-ex="Member, Graduate Curriculum Committee, 2019 to 2022.">Committee</a>
@@ -110,44 +109,38 @@
       <p class="alts" id="alts"></p>
     </div>
 
-    <h3>Checks on your original line</h3>
+    <h3>Your original line</h3>
     <ul class="checks" id="checks"></ul>
 
-    <blockquote>The test for any line: one detail only you have. A course title, an archive, a city, a dollar figure, a year. If the line has none, it is anyone’s line.</blockquote>
+    <blockquote>Every line needs one detail only you have: a course title, an archive, a city, a dollar figure, a year. Without one, it’s anyone’s line.</blockquote>
   </section>
 
   <h2>The workshop: Saturday, January 9</h2>
   <p>1 to 3 pm Eastern. 10 am to noon Pacific. Live on Zoom, not recorded.</p>
-  <p>Two hours on your own CV and your own LinkedIn. You leave with three lines translated, each with a number in it, a LinkedIn headline, one target role with a salary floor, and one message sent before we hang up.</p>
+  <p>Two hours on your CV and your LinkedIn. You leave with three translated lines, a new headline, a target role with its salary floor, and one message sent before we hang up.</p>
   <div class="offer">
-    <p><strong>$67, with the Alt-Ac Pivot Kit.</strong> The Kit has all twenty translations this tool runs on, the twelve-step CV demolition, and three role maps with salary bands.</p>
+    <p>$67, with the Alt-Ac Pivot Kit: all twenty translations, the twelve-step CV demolition, three role maps with salary bands.</p>
     <p><a class="button" id="workshop-link" href="#">Reserve a seat · $67</a></p>
   </div>
-  <p style="margin-top:18px">Rather work one to one? Sixty minutes on video, with a written recap within 24 hours. $150 through January 31.</p>
+  <p style="margin-top:18px">One to one: sixty minutes on video, a written recap within 24 hours. $150 through January 31.</p>
   <p><a class="button" id="session-link" href="#">Book one session · $150</a></p>
 
-  <h2>Get the next tool first</h2>
-  <p>Notes on Diaspora, my newsletter on Substack. Workshop dates and new Alt-Ac material go there before anywhere else.</p>
-  <iframe class="substack" id="substack-embed" title="Subscribe to Notes on Diaspora" frameborder="0" scrolling="no"></iframe>
-
   <h2>Who built this</h2>
-  <p>Asia Leeds, Ph.D., UC Berkeley. Nine years on university faculty, then an entry-level job in B2B tech that paid more than the job I left. I run Leeds Consulting from Dakar. The twenty translations come from the Alt-Ac Pivot Kit, which I wrote from my own CV first.</p>
+  <p>Asia Leeds, Ph.D., UC Berkeley. Nine years on university faculty, then an entry-level job in B2B tech that paid more than the one I left. I wrote these twenty translations on my own CV first.</p>
 
   <footer>
-    <p>This page runs in your browser. Nothing you paste is saved or sent anywhere.</p>
-    <p>Leeds Consulting · Dakar, Senegal · <a href="https://www.linkedin.com/in/asialeeds/">LinkedIn</a></p>
+    <p>Runs in your browser. Nothing you paste is saved.</p>
+    <p>Leeds Consulting · <a href="https://www.linkedin.com/in/asialeeds/">LinkedIn</a></p>
   </footer>
 </main>
 
 <script>
-/* Links. Change these three lines when a link changes. */
+/* Links. Change these lines when a link changes. */
 var WORKSHOP_URL = "https://www.paypal.com/ncp/payment/HZTA2MJL4ZQZ2";
 var SESSION_URL = "https://www.paypal.com/ncp/payment/FMXG464N6T3DC";
-var SUBSTACK = "https://notesondiaspora.substack.com";
 
 document.getElementById("workshop-link").href = WORKSHOP_URL;
 document.getElementById("session-link").href = SESSION_URL;
-document.getElementById("substack-embed").src = SUBSTACK + "/embed";
 
 /* The twenty translations, from the Alt-Ac Pivot Kit, section 1.2. */
 var T = [
@@ -217,11 +210,11 @@ var T = [
 var OUT_VERBS = ["explored","interrogated","interrogates","interrogating","examined","examines","examining","theorized","theorizes","theorizing","problematized","problematizes","problematizing","investigated","investigates","engaged","engages","situates","situated"];
 var JARGON = ["discourse","hegemony","hegemonic","liminal","praxis","epistemic","epistemology","ontology","ontological","subaltern","alterity","positionality","genealogy","imaginaries","the literature","scholarship","heuristic","dialectic","materiality","valences"];
 var SIGNALS = [
-  [/research interests?/i, "\"Research interests\" is a CV section. A resume has no place for it. Name a project you finished."],
-  [/teaching interests?/i, "\"Teaching interests\" comes off the resume. Name the courses you built and who took them."],
-  [/under review|in progress|forthcoming|in preparation/i, "Work under review or in progress signals academic legitimacy and nothing else outside. Cut it."],
-  [/\bmember(ship)?\b/i, "Memberships come off. Keep a role only if you ran something."],
-  [/\b(professor|lecturer|postdoc(toral)?|fellow)\b,/i, "Job titles do not translate, and they do not need to. Write the work under the title."]
+  [/research interests?/i, "\"Research interests\" doesn’t go on a resume. Name a project you finished."],
+  [/teaching interests?/i, "Cut \"teaching interests.\" Name the courses you built and how many took them."],
+  [/under review|in progress|forthcoming|in preparation/i, "Under review, in progress, forthcoming: none of it counts outside. Cut it."],
+  [/\bmember(ship)?\b/i, "Cut memberships. Keep a role only if you ran something."],
+  [/\b(professor|lecturer|postdoc(toral)?|fellow)\b,/i, "Titles don’t translate. Write the work under the title."]
 ];
 
 function esc(s) {
@@ -290,7 +283,7 @@ function updatePreview() {
   });
   document.getElementById("preview").textContent = out;
   document.getElementById("bracketwarn").textContent = empty
-    ? "Fill every box with a number you can trace to a record. Do not send a line with a bracket in it."
+    ? "Every box needs a number you can trace. No brackets in anything you send."
     : "";
 }
 
@@ -300,20 +293,20 @@ function checks(text) {
   var words = lower.match(/[a-z'-]+/g) || [];
   var verbs = OUT_VERBS.filter(function (v) { return words.indexOf(v) > -1; });
   if (verbs.length) {
-    list.push(["bad", "Academic verbs: " + verbs.join(", ") + ". Try built, led, managed, delivered, won, launched, grew."]);
+    list.push(["bad", "Academic verbs: " + verbs.join(", ") + ". Use built, led, managed, won, grew."]);
   } else {
-    list.push(["ok", "No academic verbs from the cut list."]);
+    list.push(["ok", "Verbs: no academic ones."]);
   }
   var jar = JARGON.filter(function (j) { return lower.indexOf(j) > -1; });
   if (jar.length) {
-    list.push(["bad", "Jargon: " + jar.join(", ") + ". If a sharp 22-year-old outside your field cannot parse the line in one read, rewrite it."]);
+    list.push(["bad", "Jargon: " + jar.join(", ") + ". If a sharp 22-year-old outside your field can’t parse it in one read, rewrite it."]);
   } else {
-    list.push(["ok", "No field jargon from the cut list."]);
+    list.push(["ok", "Jargon: none."]);
   }
   if (/\d/.test(text.replace(/\b(19|20)\d\d\b/g, "").replace(/\b\d-\d\b/g, ""))) {
-    list.push(["ok", "There is a number in it. Make sure you can trace it."]);
+    list.push(["ok", "Has a number. Can you trace it to a record?"]);
   } else {
-    list.push(["bad", "No number. Enrollment, budget, headcount, hours, items, dollars, timeline. Every course has an enrollment."]);
+    list.push(["bad", "No number. Enrollment, budget, headcount, hours, dollars. Every course has an enrollment."]);
   }
   SIGNALS.forEach(function (s) { if (s[0].test(text)) list.push(["bad", s[1]]); });
   var ul = document.getElementById("checks");
@@ -334,8 +327,8 @@ function run() {
     showTemplate(r[0].i, r.slice(1, 4).map(function (x) { return x.i; }));
   } else {
     current = null;
-    document.getElementById("fn").textContent = "No match in the twenty translations yet.";
-    document.getElementById("tpl").textContent = "Write down the labor under the title: what you built, who it was for, how many, how long. Then pick the closest of the twenty below.";
+    document.getElementById("fn").textContent = "No match.";
+    document.getElementById("tpl").textContent = "Write the work under the title: what you built, for whom, how many, how long. Then pick the closest of these.";
     document.getElementById("preview").textContent = "";
     document.getElementById("bracketwarn").textContent = "";
     var alts = document.getElementById("alts");
